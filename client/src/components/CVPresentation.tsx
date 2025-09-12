@@ -1,5 +1,25 @@
 import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { 
+  ChevronLeft, 
+  ChevronRight, 
+  Phone, 
+  Mail, 
+  Linkedin, 
+  MapPin,
+  Brain,
+  Zap,
+  BarChart,
+  FileText,
+  Calendar,
+  Heart,
+  Edit,
+  Users,
+  Trophy,
+  Star,
+  Award,
+  Mic,
+  Clipboard
+} from 'lucide-react';
 import '../styles/cvTokens.css';
 
 // Data for the CV presentation
@@ -32,10 +52,10 @@ const cvData = {
     period: "April 2020 – March 2023",
     focus: "A federally funded national research fellowship focused on healthcare innovation and clinical outcomes prediction.",
     achievements: [
-      { icon: "🧠", title: "AI/ML Models", description: "Engineered and validated AI/ML models to predict patient outcomes in complex clinical scenarios." },
-      { icon: "🔀", title: "Data Pipelines", description: "Constructed robust Python/Matlab pipelines to simulate uncertainty in healthcare systems." },
-      { icon: "📈", title: "Novel Approaches", description: "Investigated new ML approaches for predicting patient-specific variability." },
-      { icon: "📄", title: "Technical Reports", description: "Authored reports and presented findings to faculty and the national funding agency (CNPq)." }
+      { icon: Brain, title: "AI/ML Models", description: "Engineered and validated AI/ML models to predict patient outcomes in complex clinical scenarios." },
+      { icon: Zap, title: "Data Pipelines", description: "Constructed robust Python/Matlab pipelines to simulate uncertainty in healthcare systems." },
+      { icon: BarChart, title: "Novel Approaches", description: "Investigated new ML approaches for predicting patient-specific variability." },
+      { icon: FileText, title: "Technical Reports", description: "Authored reports and presented findings to faculty and the national funding agency (CNPq)." }
     ]
   },
   teaching: [
@@ -69,10 +89,10 @@ const cvData = {
     { title: "Community Builder, Campus Director, Co‑lead Impact Summit", org: "Hult Prize Foundation (Global)", date: "2020–2023" }
   ],
   service: [
-    { icon: "📅", title: "Course Organization", detail: "Mayo Clinic — Rhoton-de Oliveira Skull Base Lab • 2023" },
-    { icon: "❤️", title: "Volunteer Work", detail: "Vine Trust \"Amazon Hope\" — Peru Medical Program • 2023" },
-    { icon: "✍️", title: "Editorial Activities", detail: "Regional Editor — J. Brazilian Medical Association • 2020–Present" },
-    { icon: "👥", title: "Committee Service", detail: "3 Positions — Medical School, History Assoc., ABEM" }
+    { icon: Calendar, title: "Course Organization", detail: "Mayo Clinic — Rhoton-de Oliveira Skull Base Lab • 2023" },
+    { icon: Heart, title: "Volunteer Work", detail: "Vine Trust \"Amazon Hope\" — Peru Medical Program • 2023" },
+    { icon: Edit, title: "Editorial Activities", detail: "Regional Editor — J. Brazilian Medical Association • 2020–Present" },
+    { icon: Users, title: "Committee Service", detail: "3 Positions — Medical School, History Assoc., ABEM" }
   ],
   honors: [
     { year: "2025", title: "First Place, Secondary Research: Gynecology", org: "Brazilian Congress of Gynecology and Obstetrics — Rio de Janeiro, Brazil", type: "trophy", isDark: false },
@@ -88,10 +108,10 @@ const cvData = {
     { title: "Emergency neurological life support in literature: bibliometric study", journal: "Arquivos de Neuro‑Psiquiatria", year: "2024", authors: "Ramos MB, Rech MM, Telles JPM, et al." }
   ],
   presentations: [
-    { year: "2023", title: "Interpretable Machine Learning Algorithms Applied to Outcome Prediction in Spine Surgery", venue: "XXXVI Young Researchers Meeting • Caxias do Sul, Brazil", type: "Oral Presentation", icon: "🎤" },
-    { year: "2023", title: "ML‑based Prediction of Post‑Cervical Arthrodesis Outcomes", venue: "Brazilian Society of Neurosurgery • São Paulo, Brazil", type: "Poster", icon: "📋" },
-    { year: "2021", title: "Algorithms for Prediction of Cervical Arthroplasty Complications", venue: "XXXIV Young Researchers Meeting • Caxias do Sul, Brazil", type: "Oral Presentation", icon: "🎤" },
-    { year: "2021", title: "Machine Learning Approaches to Identify Long‑term Spine Surgery Outcomes", venue: "International Meeting on Spine & Neurosurgery • Brazil", type: "Poster", icon: "📋" }
+    { year: "2023", title: "Interpretable Machine Learning Algorithms Applied to Outcome Prediction in Spine Surgery", venue: "XXXVI Young Researchers Meeting • Caxias do Sul, Brazil", type: "Oral Presentation", icon: Mic },
+    { year: "2023", title: "ML‑based Prediction of Post‑Cervical Arthrodesis Outcomes", venue: "Brazilian Society of Neurosurgery • São Paulo, Brazil", type: "Poster", icon: Clipboard },
+    { year: "2021", title: "Algorithms for Prediction of Cervical Arthroplasty Complications", venue: "XXXIV Young Researchers Meeting • Caxias do Sul, Brazil", type: "Oral Presentation", icon: Mic },
+    { year: "2021", title: "Machine Learning Approaches to Identify Long‑term Spine Surgery Outcomes", venue: "International Meeting on Spine & Neurosurgery • Brazil", type: "Poster", icon: Clipboard }
   ]
 };
 
@@ -211,10 +231,10 @@ function Slide1({ data }: { data: typeof cvData }) {
                 Contact Information
               </h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <ContactItem icon="📱" text={data.personal.contact.phone} />
-                <ContactItem icon="✉️" text={data.personal.contact.email} />
-                <ContactItem icon="💼" text={data.personal.contact.linkedin} />
-                <ContactItem icon="📍" text={data.personal.contact.location} />
+                <ContactItem icon={Phone} text={data.personal.contact.phone} />
+                <ContactItem icon={Mail} text={data.personal.contact.email} />
+                <ContactItem icon={Linkedin} text={data.personal.contact.linkedin} />
+                <ContactItem icon={MapPin} text={data.personal.contact.location} />
               </div>
             </div>
             
@@ -263,10 +283,10 @@ function Slide1({ data }: { data: typeof cvData }) {
 }
 
 // Helper component for contact items
-function ContactItem({ icon, text }: { icon: string; text: string }) {
+function ContactItem({ icon: Icon, text }: { icon: React.ComponentType<{ size?: number }>; text: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#555', font: '400 var(--cv-base)/1.45 var(--cv-font-ui)' }}>
-      <span style={{ width: '18px', fontSize: '16px' }}>{icon}</span>
+      <Icon size={18} />
       <span>{text}</span>
     </div>
   );
@@ -308,9 +328,13 @@ function Slide2({ data }: { data: typeof cvData }) {
           {data.research.focus}
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '30px' }}>
-          {data.research.achievements.map((achievement, idx) => (
+          {data.research.achievements.map((achievement, idx) => {
+            const Icon = achievement.icon;
+            return (
             <div key={idx} style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '32px', marginBottom: '12px' }}>{achievement.icon}</div>
+              <div style={{ marginBottom: '12px', display: 'flex', justifyContent: 'center' }}>
+                <Icon size={32} color="#fff" />
+              </div>
               <h4 style={{ color: '#fff', font: '700 16px/1.2 var(--cv-font-ui)', marginBottom: '6px' }}>
                 {achievement.title}
               </h4>
@@ -318,7 +342,8 @@ function Slide2({ data }: { data: typeof cvData }) {
                 {achievement.description}
               </p>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -372,7 +397,7 @@ function Slide4({ data }: { data: typeof cvData }) {
           })
         }}>
           <div style={{ minWidth: '100px', font: '700 16px/1.1 var(--cv-font-ui)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>📅</span> {item.year}
+            <Calendar size={16} /> {item.year}
           </div>
           <div>
             <h3 style={{ font: '700 20px/1.2 var(--cv-font-ui)' }}>{item.title}</h3>
@@ -418,19 +443,22 @@ function Slide5({ data }: { data: typeof cvData }) {
       </div>
       
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '6px' }}>
-        {data.service.map((item, idx) => (
+        {data.service.map((item, idx) => {
+          const Icon = item.icon;
+          return (
           <div key={idx} style={{
             background: 'linear-gradient(180deg, var(--cv-surface-muted), var(--cv-surface) 90%)',
             border: '1px solid var(--cv-ink-300)',
             borderRadius: 'var(--cv-r-lg)',
             padding: '16px'
           }}>
-            <h4 style={{ font: '700 16px/1.2 var(--cv-font-ui)', color: '#333', marginBottom: '8px' }}>
-              <span style={{ marginRight: '8px' }}>{item.icon}</span> {item.title}
+            <h4 style={{ font: '700 16px/1.2 var(--cv-font-ui)', color: '#333', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Icon size={16} /> {item.title}
             </h4>
             <div style={{ font: '400 13px/1.3 var(--cv-font-ui)', color: '#666' }}>{item.detail}</div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
@@ -455,7 +483,7 @@ function Slide6({ data }: { data: typeof cvData }) {
                 placeItems: 'center',
                 boxShadow: 'inset 0 1px 0 rgba(255,255,255,.2)'
               }}>
-                {honor.type === 'trophy' ? '🏆' : honor.type === 'star' ? '⭐' : '🏅'}
+                {honor.type === 'trophy' ? <Trophy size={24} color="rgba(255,255,255,0.9)" /> : honor.type === 'star' ? <Star size={24} color="rgba(255,255,255,0.9)" /> : <Award size={24} color="rgba(255,255,255,0.9)" />}
               </div>
               <div>
                 <div style={{ fontWeight: 800 }}>{honor.title}</div>
@@ -530,7 +558,7 @@ function Slide8({ data }: { data: typeof cvData }) {
                 fontSize: '12px',
                 boxShadow: 'inset 0 1px 0 rgba(255,255,255,.2)'
               }}>
-                {pres.icon}
+                <pres.icon size={14} color="#fff" />
               </div>
               <div>
                 <div style={{ font: '800 15px/1.3 var(--cv-font-ui)', color: '#333' }}>{pres.title}</div>

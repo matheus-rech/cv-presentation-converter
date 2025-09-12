@@ -1,4 +1,13 @@
 /* === Design Tokens - Exact match from reference === */
+
+/* Load SF Pro Text font */
+@font-face {
+  font-family: 'SF Pro Text';
+  src: local('SF Pro Text'), local('SF Pro Display'), local('-apple-system'), local('BlinkMacSystemFont');
+  font-weight: 300 900;
+  font-style: normal;
+}
+
 :root {
   /* Canvas backgrounds */
   --cv-bg-0: #ececec;
