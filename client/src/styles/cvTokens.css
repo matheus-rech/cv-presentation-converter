@@ -1,0 +1,212 @@
+/* === Design Tokens - Exact match from reference === */
+:root {
+  /* Canvas backgrounds */
+  --cv-bg-0: #ececec;
+  --cv-bg-1: #e8e8e8;
+  --cv-bg-2: #e5e5e5;
+
+  /* Base surfaces */
+  --cv-surface: #ffffff;
+  --cv-surface-muted: #f8f9fa;
+  --cv-surface-muted-2: #f3f4f6;
+
+  /* Ink scale for text and borders */
+  --cv-ink-900: #2f2f2f;       /* titles */
+  --cv-ink-800: #3a3a3a;
+  --cv-ink-700: #495057;       /* dark blocks */
+  --cv-ink-600: #61646b;       /* subtitles on dark */
+  --cv-ink-500: #6b7280;       /* muted text */
+  --cv-ink-400: #9aa3b0;       /* borders text */
+  --cv-ink-350: #d3d8df;       /* divider lines */
+  --cv-ink-300: #e5e7eb;       /* card borders */
+  --cv-ink-250: #edf0f4;
+  --cv-ink-200: #f0f2f6;
+  --cv-ink-100: #f7f8fa;
+
+  /* Accent colors */
+  --cv-accent-700: #6b7a90;    /* year pill */
+  --cv-accent-600: #5f6d83;
+  --cv-accent-50: #eef2f7;
+
+  /* Calibrated shadows */
+  --cv-shadow-card: 0 8px 32px rgba(0,0,0,.15);
+  --cv-shadow-float: 0 12px 48px rgba(0,0,0,.18);
+  --cv-shadow-soft: 0 2px 8px rgba(0,0,0,.08);
+
+  /* Border radii */
+  --cv-r-lg: 12px;
+  --cv-r-md: 10px;
+  --cv-r-sm: 8px;
+  --cv-r-pill: 999px;
+
+  /* Typography scale - SF Pro Text */
+  --cv-font-ui: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --cv-h0: 56px;   /* name */
+  --cv-h1: 42px;   /* section titles */
+  --cv-h2: 28px;   /* subtitle (M.D.) */
+  --cv-h3: 20px;   /* card headers */
+  --cv-base: 15px; /* body */
+  --cv-small: 13px;
+  --cv-tiny: 12px;
+
+  /* Layout gaps */
+  --cv-gap-xl: 60px;
+  --cv-gap-lg: 50px;
+  --cv-gap-md: 30px;
+  --cv-gap-sm: 20px;
+  --cv-gap-xs: 12px;
+}
+
+/* Stage dimensions */
+.cv-stage-1 { 
+  width: 1456px; 
+  height: 903px; 
+  border-radius: var(--cv-r-lg); 
+}
+
+.cv-stage-n { 
+  width: 1482px; 
+  height: 938px; 
+  border-radius: var(--cv-r-lg); 
+}
+
+/* Canvas styling */
+.cv-viewport {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 700px at 50% -200px, var(--cv-bg-0), var(--cv-bg-1) 55%, var(--cv-bg-2) 100%);
+  padding: 40px;
+}
+
+.cv-frame {
+  position: relative;
+  border-radius: var(--cv-r-lg);
+  background: var(--cv-surface);
+  box-shadow: var(--cv-shadow-card);
+  overflow: hidden;
+}
+
+/* Typography base styles */
+.cv-section-title {
+  font: 800 var(--cv-h1)/1.2 var(--cv-font-ui);
+  color: #444;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* Card styles */
+.cv-card {
+  background: linear-gradient(180deg, var(--cv-surface-muted), var(--cv-surface) 80%);
+  border: 1px solid var(--cv-ink-300);
+  border-radius: var(--cv-r-lg);
+  padding: 28px;
+}
+
+/* Focus block (dark gradient) */
+.cv-focus {
+  background: linear-gradient(180deg, #51565d, #495057);
+  color: #fff;
+  border-radius: var(--cv-r-lg);
+  padding: 30px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Navigation */
+.cv-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: var(--cv-r-pill);
+  box-shadow: 0 4px 20px rgba(0,0,0,.15);
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.cv-nav button {
+  border: 0;
+  background: transparent;
+  padding: 10px 14px;
+  border-radius: var(--cv-r-pill);
+  cursor: pointer;
+  color: #444;
+  font-family: var(--cv-font-ui);
+  transition: background 0.2s;
+}
+
+.cv-nav button:hover {
+  background: var(--cv-surface-muted);
+}
+
+.cv-nav .count {
+  background: #333;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: var(--cv-r-pill);
+  font-weight: 600;
+  font-size: 14px;
+  font-family: var(--cv-font-ui);
+}
+
+/* Flags */
+.flag {
+  width: 22px;
+  height: 16px;
+  border-radius: 2px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--cv-shadow-soft);
+  display: inline-block;
+}
+
+.flag-us {
+  background-image: linear-gradient(180deg, #b22234 0%, #b22234 7.69%, #fff 7.69%, #fff 15.38%, #b22234 15.38%, #b22234 23.08%, #fff 23.08%, #fff 30.77%, #b22234 30.77%, #b22234 38.46%, #fff 38.46%, #fff 46.15%, #b22234 46.15%, #b22234 53.85%, #fff 53.85%, #fff 61.54%, #b22234 61.54%, #b22234 69.23%, #fff 69.23%, #fff 76.92%, #b22234 76.92%, #b22234 84.62%, #fff 84.62%, #fff 92.31%, #b22234 92.31%, #b22234 100%), linear-gradient(90deg, #3c3b6e 0%, #3c3b6e 40%, transparent 40%);
+}
+
+.flag-es {
+  background: linear-gradient(180deg, #c60b1e 0%, #c60b1e 25%, #ffc400 25%, #ffc400 75%, #c60b1e 75%, #c60b1e 100%);
+}
+
+.flag-br {
+  background: linear-gradient(135deg, #009c3b 25%, #ffdf00 25%, #ffdf00 75%, #009c3b 75%);
+}
+
+/* ORCID badge */
+.orcid-mark {
+  width: 22px;
+  height: 22px;
+  background: #a6ce39;
+  color: #fff;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font: 800 12px/1 var(--cv-font-ui);
+}
+
+/* Honor/Award styles */
+.cv-honor {
+  background: #4a5a78;
+  color: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cv-honor.dark {
+  background: #3f4750;
+}
+
+.cv-year-pill {
+  font-weight: 700;
+  background: var(--cv-accent-700);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
