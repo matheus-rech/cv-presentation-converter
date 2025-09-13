@@ -174,7 +174,22 @@
 }
 
 .flag-us {
-  background-image: linear-gradient(180deg, #b22234 0%, #b22234 7.69%, #fff 7.69%, #fff 15.38%, #b22234 15.38%, #b22234 23.08%, #fff 23.08%, #fff 30.77%, #b22234 30.77%, #b22234 38.46%, #fff 38.46%, #fff 46.15%, #b22234 46.15%, #b22234 53.85%, #fff 53.85%, #fff 61.54%, #b22234 61.54%, #b22234 69.23%, #fff 69.23%, #fff 76.92%, #b22234 76.92%, #b22234 84.62%, #fff 84.62%, #fff 92.31%, #b22234 92.31%, #b22234 100%), linear-gradient(90deg, #3c3b6e 0%, #3c3b6e 40%, transparent 40%);
+  background: 
+    linear-gradient(90deg, #3C3B6E 0%, #3C3B6E 35%, transparent 35%),
+    linear-gradient(180deg, 
+      #B22234 0%, #B22234 7.7%, 
+      #FFFFFF 7.7%, #FFFFFF 15.4%, 
+      #B22234 15.4%, #B22234 23.1%, 
+      #FFFFFF 23.1%, #FFFFFF 30.8%, 
+      #B22234 30.8%, #B22234 38.5%, 
+      #FFFFFF 38.5%, #FFFFFF 46.2%, 
+      #B22234 46.2%, #B22234 53.9%, 
+      #FFFFFF 53.9%, #FFFFFF 61.6%, 
+      #B22234 61.6%, #B22234 69.3%, 
+      #FFFFFF 69.3%, #FFFFFF 77%, 
+      #B22234 77%, #B22234 84.7%, 
+      #FFFFFF 84.7%, #FFFFFF 92.4%, 
+      #B22234 92.4%, #B22234 100%);
 }
 
 .flag-es {
@@ -182,7 +197,9 @@
 }
 
 .flag-br {
-  background: linear-gradient(135deg, #009c3b 25%, #ffdf00 25%, #ffdf00 75%, #009c3b 75%);
+  background: 
+    radial-gradient(ellipse 60% 40% at center, #FFDF00 0%, #FFDF00 50%, transparent 51%),
+    #009C3B;
 }
 
 /* ORCID badge */
