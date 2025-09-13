@@ -163,7 +163,7 @@
 }
 
 /* Flags */
-.flag {
+.cv-flag {
   width: 22px;
   height: 16px;
   border-radius: 2px;
@@ -173,7 +173,7 @@
   display: inline-block;
 }
 
-.flag-us {
+.cv-flag-us {
   background-image: 
     linear-gradient(0deg, #3C3B6E, #3C3B6E),
     linear-gradient(180deg, 
@@ -195,11 +195,11 @@
   background-repeat: no-repeat, no-repeat;
 }
 
-.flag-es {
+.cv-flag-es {
   background: linear-gradient(180deg, #c60b1e 0%, #c60b1e 25%, #ffc400 25%, #ffc400 75%, #c60b1e 75%, #c60b1e 100%);
 }
 
-.flag-br {
+.cv-flag-br {
   background-color: #009C3B;
   background-image:
     linear-gradient(45deg, transparent 50%, #FFDF00 0),

@@ -431,7 +431,7 @@ function Slide1({ data }: { data: typeof cvData }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 {data.personal.languages.map((lang, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <span className={`flag ${lang.flag}`} />
+                    <span className={`cv-flag cv-${lang.flag}`} />
                     <div>
                       <div style={{ fontWeight: 700, color: '#333', fontFamily: 'var(--cv-font-ui)' }}>{lang.name}</div>
                       <div style={{ fontSize: 'var(--cv-tiny)', color: '#666' }}>{lang.level}</div>
