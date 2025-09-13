@@ -174,8 +174,8 @@
 }
 
 .flag-us {
-  background: 
-    linear-gradient(90deg, #3C3B6E 0%, #3C3B6E 35%, transparent 35%),
+  background-image: 
+    linear-gradient(0deg, #3C3B6E, #3C3B6E),
     linear-gradient(180deg, 
       #B22234 0%, #B22234 7.7%, 
       #FFFFFF 7.7%, #FFFFFF 15.4%, 
@@ -190,6 +190,9 @@
       #B22234 77%, #B22234 84.7%, 
       #FFFFFF 84.7%, #FFFFFF 92.4%, 
       #B22234 92.4%, #B22234 100%);
+  background-size: 40% 54%, 100% 100%;
+  background-position: left top, left top;
+  background-repeat: no-repeat, no-repeat;
 }
 
 .flag-es {
@@ -197,9 +200,15 @@
 }
 
 .flag-br {
-  background: 
-    radial-gradient(ellipse 60% 40% at center, #FFDF00 0%, #FFDF00 50%, transparent 51%),
-    #009C3B;
+  background-color: #009C3B;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #FFDF00 0),
+    linear-gradient(-45deg, transparent 50%, #FFDF00 0),
+    linear-gradient(135deg, transparent 50%, #FFDF00 0),
+    linear-gradient(-135deg, transparent 50%, #FFDF00 0);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 70% 70%;
+  background-repeat: no-repeat;
 }
 
 /* ORCID badge */
